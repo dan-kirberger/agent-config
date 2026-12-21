@@ -5,7 +5,10 @@ Personal agent ground rules and reusable skills synced across all local T3 Code 
 ## Layout
 
 - `GLOBAL_RULES.md` — always-on personal instructions loaded in every session.
-- `skills/` — optional on-demand skills (`skills/<name>/SKILL.md`).
+- `skills/` — optional on-demand skills (`skills/<name>/SKILL.md`):
+  - `t3-code` — T3 Code habits & tips (`request_secret`, local/network disk access, inline HTML previews, browser tools, delegation, Windows shell gotchas).
+  - `homelab-primer` — active repos, Unraid (`VAULT`) shares (`studio`, `vault`), `workhorse` GPU worker, GitHub Project #1, and shared deployment conventions.
+  - `whats-next` — session-kickoff triage across Project #1, repo issues/PRs (stale assigned vs `icebox`), and repo docs, plus standard GitHub labels.
 - `sync.ps1` — links (or copies, if Windows symlinks are disabled) `GLOBAL_RULES.md` and `skills/*` to every provider's user-level config path:
   - **Antigravity (Gemini):** `~/.gemini/GEMINI.md` and `~/.gemini/config/skills/`
   - **Claude Code:** `~/.claude/CLAUDE.md` and `~/.claude/skills/`
@@ -13,17 +16,8 @@ Personal agent ground rules and reusable skills synced across all local T3 Code 
 
 ## Usage
 
-After editing `GLOBAL_RULES.md` or adding a skill, run:
+After editing `GLOBAL_RULES.md` or adding/updating a skill (and merging to `main`), run `sync.ps1` from your persistent main checkout — **not** from a temporary worktree, so junctions/symlinks don't point into a folder that gets removed:
 
 ```powershell
 .\sync.ps1
-```
-
-## Publishing to GitHub
-
-Once you create an empty repo at `https://github.com/dan-kirberger/agent-config` (private or public):
-
-```powershell
-git remote add origin https://github.com/dan-kirberger/agent-config.git
-git push -u origin main
 ```
