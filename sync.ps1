@@ -22,6 +22,19 @@ $ruleTargets = @(
 
 $usedCopyFallback = $false
 
+# Create a symlink. Windows PowerShell 5.1's New-Item needs an elevated shell even
+# with Developer Mode on, but `cmd /c mklink` honors Developer Mode and works unelevated.
+function New-RulesSymlink {
+    param([string]$Path, [string]$Target)
+    try {
+        New-Item -ItemType SymbolicLink -Path $Path -Target $Target -ErrorAction Stop | Out-Null
+        return $true
+    } catch {
+        $null = cmd /c mklink "`"$Path`"" "`"$Target`"" 2>&1
+        return ($LASTEXITCODE -eq 0)
+    }
+}
+
 foreach ($target in $ruleTargets) {
     $dest = $target.Path
     $parent = Split-Path -Parent $dest
@@ -39,10 +52,9 @@ foreach ($target in $ruleTargets) {
         Remove-Item -LiteralPath $dest -Force
     }
 
-    try {
-        New-Item -ItemType SymbolicLink -Path $dest -Target $rulesSource -ErrorAction Stop | Out-Null
+    if (New-RulesSymlink -Path $dest -Target $rulesSource) {
         Write-Host "[symlink] $($target.Name): $dest -> $rulesSource"
-    } catch {
+    } else {
         Copy-Item -LiteralPath $rulesSource -Destination $dest -Force
         $usedCopyFallback = $true
         Write-Host "[copy] $($target.Name): $dest <- $rulesSource"
@@ -95,5 +107,7 @@ if ($skillDirs.Count -gt 0) {
 if ($usedCopyFallback) {
     Write-Host ""
     Write-Host "Note: Symlinks weren't permitted, so files were copied instead."
-    Write-Host "Re-run .\sync.ps1 after editing GLOBAL_RULES.md (or enable Windows Developer Mode for live symlinks)."
+    Write-Host "For live symlinks, either re-run this script from an elevated (Administrator) shell,"
+    Write-Host "or enable Windows Developer Mode (Settings > System > For developers) so it works unelevated."
+    Write-Host "Until then, re-run .\sync.ps1 after editing GLOBAL_RULES.md."
 }
