@@ -46,7 +46,7 @@ All of Dan's devices mount shares from the Unraid server **`VAULT`**, though the
 
 ## 5. Shared Architecture Conventions
 
-These conventions are shared across `gifslop`, `workhorse`, `3d-printing/studio`, and `house-watcher` (see `house-watcher`'s `docs/patterns.md` for the full living reference):
+These conventions are shared across `gifslop`, `workhorse`, `3d-printing/studio`, and `house-watcher` (load the `unraid-patterns` skill for copy-ready Docker/Unraid templates, exact integration contracts, and safe `*arr` guardrails):
 
 - **GHCR publishing:** Pushes to `main` build and publish `ghcr.io/dan-kirberger/<app>:latest`, a UTC date-time tag (e.g. `:2026.12.19-1717`), and `:sha-<commit>`.
 - **Unraid + Tailscale Serve:** Apps ship an `unraid/<app>.xml` template using Unraid 7's **Use Tailscale** + **Serve** (`https://<app>.<tailnet>.ts.net`, state under `/data/.tailscale_state`) and store appdata in `/mnt/user/appdata/<app>`.

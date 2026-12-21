@@ -8,6 +8,7 @@ Personal agent ground rules and reusable skills synced across all local T3 Code 
 - `skills/` — optional on-demand skills (`skills/<name>/SKILL.md`):
   - `t3-code` — T3 Code habits & tips (`request_secret`, local/network disk access, inline HTML previews, browser tools, delegation, Windows shell gotchas).
   - `homelab-primer` — active repos, Unraid (`VAULT`) shares (`studio`, `vault`), `workhorse` GPU worker, GitHub Project #1, and shared deployment conventions.
+  - `unraid-patterns` — blueprint and guardrails for Unraid-hosted homelab apps (Python/FastAPI/`uv` stack, Docker + GHCR, Unraid 7 Tailscale Serve template, port registry, SMB permissions, `workhorse`/Tailscale contracts, gitleaks, and safe `*arr` changes).
   - `whats-next` — session-kickoff triage across Project #1, repo issues/PRs (stale assigned vs `icebox`), and repo docs, plus standard GitHub labels.
 - `sync.ps1` — links (or copies, if Windows symlinks are disabled) `GLOBAL_RULES.md` and `skills/*` to every provider's user-level config path:
   - **Antigravity (Gemini):** `~/.gemini/GEMINI.md` and `~/.gemini/config/skills/`
