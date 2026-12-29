@@ -39,6 +39,7 @@ All of Dan's devices mount shares from the Unraid server **`VAULT`**, though the
 
 - **`studio` share (`\\VAULT\studio`, e.g. `S:\` on Windows, `/mnt/user/studio` on Unraid):**
   - Shared read/write staging and in-flight workspace across multiple apps.
+  - **`homelab-local.md`** at the root of `studio` (`S:\homelab-local.md` on Windows) holds private local device info that must never be committed to public repos — LAN IPs, local deploy targets (such as the Nvidia Shield ADB address for `dan-land`), local SDK/tool paths, and local push/deploy preferences. Check it before asking Dan for local device addresses or pushing local builds, and update it when new private local deploy info comes up.
   - Each repo documents its own paths/files inside the share (for example, `3d-printing`'s `studio` app reads/writes 3D models and filament inventory here). Check the active repo's docs before assuming a subdirectory structure.
 - **`vault` share (`\\VAULT\vault`, e.g. `V:\` on Windows, `/mnt/user/vault` on Unraid):**
   - Media/library share (mounted read-only in apps like `gifslop`).
